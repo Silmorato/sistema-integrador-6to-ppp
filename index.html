@@ -5,30 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sistema Integrador Escolar</title>
     <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="stylesheet" href="modulos/autenticacion/autenticacion.css" />
+    <script src="modulos/autenticacion/auth.js"></script>
   </head>
   <body>
     <header class="encabezado">
       <p class="etiqueta">Proyecto integrador</p>
       <h1>Sistema de Gestión Escolar</h1>
-      <p>
-        Estructura inicial para que cada grupo construya su módulo con HTML y
-        CSS.
-      </p>
+      <div class="barra-sesion">
+        <p id="bienvenida"></p>
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+      </div>
     </header>
 
     <main class="contenedor">
-      <section class="panel">
-        <h2>Inicio</h2>
-        <p>
-          Esta pantalla será desarrollada por el grupo de autenticación y
-          sistema general.
-        </p>
+      <p id="avisoPermiso" class="aviso-error" hidden>
+        No tenés permiso para entrar a esa sección.
+      </p>
 
-        <p>
-          Desde acá deberán crear el menú o los accesos hacia los módulos del
-          sistema.
-        </p>
+      <section class="panel">
+        <h2>Módulos</h2>
+        <p>Estos son los módulos a los que tenés acceso según tu rol.</p>
+        <div id="menu" class="menu-modulos"></div>
       </section>
     </main>
+
+    <script>
+      const sesion = proteger(); // cualquier usuario con sesión puede ver el inicio
+
+      if (sesion !== null) {
+        document.getElementById("bienvenida").textContent =
+          "Hola, " + sesion.nombre + " (" + ROLES[sesion.rol] + ")";
+
+        if (location.search.includes("sinPermiso")) {
+          document.getElementById("avisoPermiso").hidden = false;
+        }
+
+        // Crea un botón por cada módulo que el rol puede usar
+        const menu = document.getElementById("menu");
+        for (const modulo of modulosPermitidos()) {
+          const enlace = document.createElement("a");
+          enlace.href = urlModulo(modulo);
+          enlace.textContent = modulo.nombre;
+          menu.appendChild(enlace);
+        }
+      }
+    </script>
   </body>
 </html>

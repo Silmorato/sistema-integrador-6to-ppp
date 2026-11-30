@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Página principal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #eeeeee;
+            font-family: Arial, sans-serif;
+        }
+
+        .contenedor {
+            display: flex;
+            width: 85%;
+            max-width: 1100px;
+            min-height: 450px;
+            background-color: white;
+            border: 2px solid #333333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* MENU IZQUIERDO */
+        .panel {
+            width: 260px;
+            min-width: 260px;
+            padding: 20px;
+            border-right: 2px solid #333333;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .panel h2 {
+            align-self: stretch;
+            margin: 0 0 5px;
+        }
+
+        .panel p {
+            margin: 0;
+        }
+
+        /* BOTONES */
+        .btn-modulo-1 {
+            padding: 12px 24px;
+            width: 150px;
+            justify-content: center;
+            align-items: center;
+            display: inline-block;
+            text-align: center;
+            background-color: #ffffff;
+            color: #1f2937;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            border: 2px solid #1f2937;
+            border-radius: 8px;
+            box-shadow: 4px 4px 0px #050608;
+            transition: all 0.1s ease;
+        }
+
+        .btn-modulo-1:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000000;
+            background-color: #f8fafc;
+        }
+
+        .btn-modulo-1:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #04070a;
+        }
+
+        /* CONTENIDO DERECHO */
+        .contenido {
+            flex: 1;
+            min-width: 0;
+            padding: 20px;
+        }
+
+        .encabezado {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 2px solid #333333;
+        }
+
+        .encabezado h1 {
+            font-size: 26px;
+            text-align: center;
+        }
+
+        .flecha {
+            border: none;
+            background: none;
+            font-size: 38px;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .flecha:hover {
+            color: #777777;
+        }
+
+        #panel {
+            padding: 20px 5px;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .contenedor {
+                width: 96%;
+                min-height: 400px;
+            }
+
+            .panel {
+                width: 180px;
+                min-width: 180px;
+                padding: 10px;
+                gap: 12px;
+            }
+
+            .btn-modulo-1 {
+                width: 100%;
+                font-size: 14px;
+                padding: 18px 4px;
+            }
+
+            .contenido {
+                padding: 10px;
+            }
+
+            .encabezado h1 {
+                font-size: 17px;
+            }
+
+            .flecha {
+                font-size: 28px;
+                padding: 3px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <section class="panel">
+            <h2>Construir esta pantalla</h2>
+
+            <p>
+                <a href="../../modulos/notebooks/notebooks.html"
+                   class="btn-modulo-1">notebooks</a>
+            </p>
+
+            <p>
+                <a href="../../modulos/laboratorio/laboratorio.html"
+                   class="btn-modulo-1">laboratorio</a>
+            </p>
+
+            <p>
+                <a href="../../modulos/comedor/comedor.html"
+                   class="btn-modulo-1">comedor</a>
+            </p>
+
+            <p>
+                <a href="../../index.html"
+                   class="btn-modulo-1">Volver al inicio</a>
+            </p>
+        </section>
+
+        <section class="contenido">
+
+            <header class="encabezado">
+
+                <button
+                    class="flecha"
+                    onclick="cambiarSeccion(-1)"
+                    aria-label="Sección anterior">
+                    ‹
+                </button>
+
+                <h1 id="titulo">Noticias</h1>
+
+                <button
+                    class="flecha"
+                    onclick="cambiarSeccion(1)"
+                    aria-label="Sección siguiente">
+                    ›
+                </button>
+
+            </header>
+
+            <div id="panel">
+                <p>Bienvenido a la sección de noticias.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const secciones = [
+            {
+                titulo: "Noticias",
+                contenido: `
+                    <h2>Últimas noticias</h2>
+                    <p>Acá aparecerán las noticias importantes.</p>
+                `
+            },
+            {
+                titulo: "Eventos",
+                contenido: `
+                    <h2>Próximos eventos</h2>
+                    <p>Acá podrás consultar los próximos eventos.</p>
+                `
+            },
+            {
+                titulo: "Historia",
+                contenido: `
+                    <h2>Nuestra historia</h2>
+                    <p>Acá se mostrará la historia y los acontecimientos importantes.</p>
+                `
+            }
+        ];
+
+        let seccionActual = 0;
+
+        function mostrarSeccion(indice) {
+            seccionActual = indice;
+
+            document.getElementById("titulo").textContent =
+                secciones[seccionActual].titulo;
+
+            document.getElementById("panel").innerHTML =
+                secciones[seccionActual].contenido;
+        }
+
+        function cambiarSeccion(direccion) {
+            seccionActual =
+                (seccionActual + direccion + secciones.length)
+                % secciones.length;
+
+            mostrarSeccion(seccionActual);
+        }
+    </script>
+
+</body>
+</html>

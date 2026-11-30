@@ -5,23 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Usuarios</title>
     <link rel="stylesheet" href="../../css/estilos.css" />
+    <link rel="stylesheet" href="autenticacion.css" />
+    <script src="auth.js"></script>
+    <script>const sesion = proteger(["admin"]); // solo el administrador</script>
   </head>
   <body>
     <header class="encabezado">
       <p class="etiqueta">Grupo 1</p>
       <h1>Usuarios</h1>
-      <p>Pantalla para pensar usuarios, roles y permisos.</p>
+      <p>Listado de usuarios, roles y estado.</p>
+      <div class="barra-sesion">
+        <a href="../../index.html">Volver</a>
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+      </div>
     </header>
-      
+
     <main class="contenedor">
       <section class="panel">
-        <h2>Construir esta pantalla</h2>
-        <p>Agregar listado de usuarios, roles y permisos visuales.</p>
-        <p><a href="../../modulos/notebooks/notebooks.html" class="btn-modulo-1">notebooks</a></p>
-        <p><a href="../../modulos/laboratorio/laboratorio.html" class="btn-modulo-1">laboratorio</a></p>
-        <p><a href="../../modulos/comedor/comedor.html" class="btn-modulo-1">comedor</a></p>
-        <p><a href="../../index.html" class="btn-modulo-1">Volver al inicio</a></p>
+        <h2>Usuarios del sistema</h2>
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Usuario</th>
+              <th>Rol</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="listaUsuarios"></tbody>
+        </table>
       </section>
     </main>
+
+    <script>
+      // Arma una fila de la tabla por cada usuario (sin mostrar las contraseñas)
+      const tabla = document.getElementById("listaUsuarios");
+      for (const u of USUARIOS) {
+        const fila = document.createElement("tr");
+        const datos = [u.nombre, u.apellido, u.usuario, ROLES[u.rol], u.estado];
+        for (const dato of datos) {
+          const celda = document.createElement("td");
+          celda.textContent = dato;
+          fila.appendChild(celda);
+        }
+        fila.lastChild.className = u.estado === "Activo" ? "estado-activo" : "estado-inactivo";
+        tabla.appendChild(fila);
+      }
+    </script>
   </body>
 </html>

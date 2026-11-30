@@ -37,19 +37,19 @@
 
         <br>
 
-        <form>
+        <form id="registroNotebook">
 
           <label for="numero">ID de Notebook</label> <br>
 
-          <input type="number" id="numero" name="numero" placeholder="Ingresa el ID (ej:180)">
+          <input type="number" min="1" required id="numero" name="numero" placeholder="Ingresa el ID (ej:180)">
           <br><br>
 
           <label for="marca">Marca</label> <br>
-          <input type="text" id="marca" name="marca" placeholder="Selecciona la marca">
+          <input type="text" required id="marca" name="marca" placeholder="Selecciona la marca">
           <br><br>
 
           <label for="modelo">Modelo</label> <br>
-          <input type="text" id="modelo" name="modelo" placeholder="Ingresa el modelo">
+          <input type="text" required id="modelo" name="modelo" placeholder="Ingresa el modelo">
           <br><br>
           
            <label for="estado">Estado</label> <br>
@@ -57,6 +57,7 @@
           <select id="estado" name="estado">
 
             <option value="disponible">Disponible</option>
+            <option value="En uso">En uso</option>
             <option value="reparacion">En reparacion</option>
             <option value="nofunciona">No funciona</option>
 
@@ -64,18 +65,18 @@
 
           <br><br>
 
-           <label for="obs">Observaciones</label>
+           <label for="observaciones">Observaciones</label>
 
           <br>
            <textarea id="observaciones" name="obs" placeholder="Opcional"></textarea>
 
-        </select>
         
           <br><br><br>
           <button type="submit">Guardar</button>
           <button type="reset">Limpiar todo</button>
 
         </form>
+        <p><a href="notebooks-list.html">Consultar disponibilidad y registros</a></p>
 
       </section>
 
@@ -88,5 +89,6 @@
     </footer>
 
 
+    <script src="registro-notebooks.js"></script>
   </body>
 </html>

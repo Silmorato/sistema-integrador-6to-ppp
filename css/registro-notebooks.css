@@ -5,6 +5,15 @@ body {
 
 }
 
+* { box-sizing: border-box; }
+
+@media (max-width: 700px) {
+    .encabezado-registro { padding: 16px; }
+    .menu { flex-direction: column; }
+    .enlaces { flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .contenedor { margin: 16px auto; padding: 12px; }
+}
+
 /* MENU */
 
 .encabezado-registro {

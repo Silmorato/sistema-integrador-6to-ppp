@@ -290,7 +290,7 @@ body {
 
             <p>En uso: <strong id="enUso">0</strong></p>
 
-              <p>En uso: <strong id="fuera">0</strong></p>
+              <p>Fuera de servicio: <strong id="fuera">0</strong></p>
 
         </section>
 
@@ -306,7 +306,7 @@ body {
                     </tr>
                 </thead>
 
-                <tbody id="listaNoteboks">
+                <tbody id="listaNotebooks">
                 </tbody>
             </table>
             </section>
@@ -326,36 +326,7 @@ body {
     </footer>
 
 
-            <script>
-                const notebooks = [
-                    { numero: 1, nombre: "Notebook 1" , estado: "Disponible"},
-                    { numero: 2, nombre: "Notebook 2" , estado: "En uso"}, 
-                    {numero: 3, nombre: "Notebook 3", estado: "Fuera de Servicio"}
-                ];
+            <script src="reportes-notebooks.js"></script>
 
-                const lista =
-                document.getElementById("ListaNotebooks");
-
-                notebooks.forEach(notebook => {
-                    const fila = document.createElement("tr");
-
-                    fila.innerHTML = `
-                    <td>${notebook.numero}</td>
-                    <td>${notebook.nombre}</td>
-                    <td>${notebook.estado}</td>
-                    `;
-
-                lista.appendChild(fila);
-            });
-
-            document.getElemenrById("disponibles").textContent =
-            notebooks.filter(n => n.estado === "Disponible").lenght;
-
-            document.getElemenrById("enUso").textContent =
-            notebooks.filter(n => n.estado === "En Uso").lenght;
-
-              document.getElemenrById("fuera").textContent =
-            notebooks.filter(n => n.estado === "Fuera de Servicio").lenght;
-            </script>
 </body>
 </html>

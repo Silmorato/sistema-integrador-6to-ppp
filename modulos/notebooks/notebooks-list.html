@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Listado de Notebooks</title>
 
-    <link rel="stylesheet" href="estilos-listado.css">
     <style>
         
 /* GENERAL */
@@ -496,6 +495,7 @@ function normalizarEstado(estado) {
         valor === "fuera de servicio" ||
         valor === "reparacion" ||
         valor === "reparación" ||
+        valor === "nofunciona" ||
         valor === "baja"
     ) {
         return "Fuera de servicio";

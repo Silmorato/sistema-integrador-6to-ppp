@@ -1,0 +1,26 @@
+body {
+    margin: 0;
+    padding: 0;
+    front-family: Arial, sans-serif;
+    background-color: #e9edf5;
+    color: #263653
+     }
+nav {
+    background-color: #172c68;
+    padding: 15px;
+    }
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 10xp;
+    margin: 0; 
+    padding: 0;
+}
+nav a {
+    display: inline-block;
+    background-color: #3485e5 ;
+    color: white
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 7px;
+}

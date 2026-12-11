@@ -1,94 +1,63 @@
 <!doctype html>
+
 <html lang="es">
-  <head>
+    <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Notebooks</title>
-    <link rel="stylesheet" href="../../css/estilos.css" />
+    <title>Registro de Notebooks - Grupo 4</title>
+    <link rel="stylesheet" href="../../css/registro-notebooks.css"/>
   </head>
 
-
   <body>
-    <header class="encabezado">
-      <p class="etiqueta">Grupo 4</p>
-      <h1>Notebooks y accesorios</h1>
-      <p>Módulo para equipos, accesorios, estados y movimientos.</p>
-    </header>
+    
+   <header class="encabezado-registro">
+
+    <nav class="menu">
+
+        <h2>Gestión de Notebooks</h2>
+
+        <div class="enlaces">
+            <a href="inicio-noteboks.html">Inicio</a>
+            <a href="registro-notebooks.html">Registro</a>
+            <a href="notebooks-list.html">Listado</a>
+            <a href="reportes.html">Reportes</a>
+        </div>
+
+    </nav>
+
+</header>
 
     <main class="contenedor">
+
+      <br>
+
       <section class="panel">
-        <h2>Construir este módulo</h2>
-        <p>Agregar formulario, listado, estados y acciones del módulo.</p>
-        <p><a href="../../index.html">Volver al inicio</a></p>
-      </section>
-
-      <section class="contenedor">
-        <h1>Disponibilidad</h1>
-
-        <div>
-          <h3>Total de Notebooks</h3>
-          <p>0</p>
-        </div>
-
-        <div>
-          <h3>Disponibles</h3>
-          <p>0</p>
-        </div>
-
-         <div>
-          <h3>En uso</h3>
-          <p>0</p>
-        </div>
-        
-      </section>
-
-      <section class="contenedor">
-
-      <h1>Consultar disponibilidad</h1>
-
-      <form>
-        <label for="buscarDisponibilidad"> 
-          Buscar por numero de notebook:
-        </label>
-        
-        <input
-        
-        type="number"
-        id="buscarDisponibilidad"
-        name="buscarDisponibilidad"
-        placeholder="Ejemplo: 15">
-
-        <button type="submit">Consultar</button>
-        <br><br>
-
-      </form>
-
-      </section>
-      
-
-      <section class="contenedor">
         <h1>Registrar notebook</h1>
+        <p>Completa los datos para agregar una nueva notebook al sistema.</p>
 
-        <form>
+        <br>
 
-          <label for="numero">Numero de Notebook</label>
+        <form id="registroNotebook">
 
-          <input type="number" id="numero" name="numero">
+          <label for="numero">ID de Notebook</label> <br>
+
+          <input type="number" min="1" required id="numero" name="numero" placeholder="Ingresa el ID (ej:180)">
           <br><br>
 
-          <label for="marca">Marca</label>
-          <input type="text" id="marca" name="marca">
+          <label for="marca">Marca</label> <br>
+          <input type="text" required id="marca" name="marca" placeholder="Selecciona la marca">
           <br><br>
 
-          <label for="modelo">Modelo</label>
-          <input type="text" id="modelo" name="modelo">
+          <label for="modelo">Modelo</label> <br>
+          <input type="text" required id="modelo" name="modelo" placeholder="Ingresa el modelo">
           <br><br>
           
-           <label for="estado">Estado</label>
+           <label for="estado">Estado</label> <br>
 
           <select id="estado" name="estado">
 
             <option value="disponible">Disponible</option>
+            <option value="En uso">En uso</option>
             <option value="reparacion">En reparacion</option>
             <option value="nofunciona">No funciona</option>
 
@@ -96,20 +65,30 @@
 
           <br><br>
 
-          <button type="submit">Registra notebook</button>
+           <label for="observaciones">Observaciones</label>
+
+          <br>
+           <textarea id="observaciones" name="obs" placeholder="Opcional"></textarea>
+
+        
+          <br><br><br>
+          <button type="submit">Guardar</button>
           <button type="reset">Limpiar todo</button>
 
         </form>
+        <p><a href="notebooks-list.html">Consultar disponibilidad y registros</a></p>
 
       </section>
-
-      <section class="contenedor">
-        <h1>Registros</h1>
-      </section>
-
-
-
 
     </main>
+
+     <footer class="pie">
+
+        <p>Grupo 4 - Sistema Integrador PPP</p>
+
+    </footer>
+
+
+    <script src="registro-notebooks.js"></script>
   </body>
 </html>

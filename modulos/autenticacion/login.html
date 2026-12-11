@@ -5,20 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login</title>
     <link rel="stylesheet" href="../../css/estilos.css" />
+    <link rel="stylesheet" href="autenticacion.css" />
   </head>
-  <body>
-    <header class="encabezado">
-      <p class="etiqueta">Grupo 1</p>
-      <h1>Login</h1>
-      <p>Pantalla inicial para el acceso al sistema.</p>
-    </header>
+  <body class="pagina-login">
+    <form id="formLogin" class="tarjeta-login">
+      <h1>Sistema Escolar</h1>
+      <p class="subtitulo">Iniciá sesión para continuar</p>
 
-    <main class="contenedor">
-      <section class="panel">
-        <h2>Construir esta pantalla</h2>
-        <p>Agregar formulario de usuario, contraseña y rol.</p>
-        <p><a href="../../index.html">Volver al inicio</a></p>
-      </section>
-    </main>
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" autocomplete="username" autocapitalize="none" />
+
+      <label for="clave">Contraseña</label>
+      <input type="password" id="clave" autocomplete="current-password" />
+
+      <label class="check">
+        <input type="checkbox" id="verClave" /> Mostrar contraseña
+      </label>
+
+      <button type="submit">Ingresar</button>
+      <p id="error" class="mensaje-error"></p>
+
+      <!-- Borrar este bloque para la entrega final -->
+      <p class="usuarios-prueba">
+        <strong>Acceso de demostración. Usá solo datos ficticios.</strong><br />
+        <strong>Usuarios de prueba:</strong> admin, directivo, docente, preceptor,
+        alumno, comedor, laboratorio, gabinete.<br />
+        Contraseña: el usuario + 123 (ej: admin123).
+      </p>
+    </form>
+
+    <script src="auth.js"></script>
+    <script>
+      // Si ya hay sesión iniciada, va directo al inicio.
+      // Pero si el inicio nos acaba de mandar acá ("sinSesion"), NO volvemos:
+      // significa que el navegador no comparte la sesión entre las páginas
+      // y se quedaría saltando entre las dos para siempre.
+      const vieneDelInicio = location.search.includes("sinSesion");
+      if (obtenerSesion() !== null) {
+        if (vieneDelInicio) {
+          document.getElementById("error").textContent =
+            "Tu navegador no comparte la sesión entre páginas al abrir los archivos con doble clic. " +
+            "Abrí el proyecto con Live Server (clic derecho en index.html > Open with Live Server).";
+        } else {
+          location.replace(PAGINA_INICIO);
+        }
+      }
+
+      const inputClave = document.getElementById("clave");
+
+      document.getElementById("verClave").addEventListener("change", function () {
+        inputClave.type = this.checked ? "text" : "password";
+      });
+
+      document.getElementById("formLogin").addEventListener("submit", async function (e) {
+        e.preventDefault(); // evita que la página se recargue
+
+        const usuario = document.getElementById("usuario").value.trim();
+        const mensaje = await iniciarSesion(usuario, inputClave.value);
+
+        if (mensaje === "") {
+          location.replace(PAGINA_INICIO);
+        } else {
+          document.getElementById("error").textContent = mensaje;
+          inputClave.value = "";
+        }
+      });
+    </script>
   </body>
 </html>

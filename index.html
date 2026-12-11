@@ -5,35 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sistema Integrador Escolar</title>
     <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="stylesheet" href="modulos/autenticacion/autenticacion.css" />
+    <script src="modulos/autenticacion/auth.js"></script>
   </head>
   <body>
     <header class="encabezado">
       <p class="etiqueta">Proyecto integrador</p>
       <h1>Sistema de Gestión Escolar</h1>
-      <p>
-        Estructura inicial para que cada grupo construya su módulo con HTML y
-        CSS.
-      </p>
+      <div class="barra-sesion">
+        <p id="bienvenida"></p>
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+      </div>
     </header>
 
     <main class="contenedor">
-      <section class="panel">
-        <h2>Inicio</h2>
-        <p>
-          Esta pantalla será desarrollada por el grupo de autenticación y
-          sistema general.
-        </p>
+      <p id="avisoPermiso" class="aviso-error" hidden>
+        No tenés permiso para entrar a esa sección.
+      </p>
 
-        <p>
-          Seleccioná un módulo para revisar los avances de cada grupo.
-        </p>
-        <nav aria-label="Módulos del sistema">
-          <p><a href="modulos/autenticacion/login.html">Autenticación y usuarios</a></p>
-          <p><a href="modulos/laboratorio/laboratorio.html">Laboratorio</a></p>
-          <p><a href="modulos/comedor/comedor.html">Comedor</a></p>
-          <p><a href="modulos/notebooks/inicio-noteboks.html">Notebooks</a></p>
-        </nav>
+      <section class="panel">
+        <h2>Módulos</h2>
+        <p>Los módulos se muestran según el rol de tu cuenta de demostración.</p>
+        <nav id="menu" class="menu-modulos" aria-label="Módulos del sistema"></nav>
+      </section>
+      <section class="panel" aria-labelledby="informacionTitulo">
+        <h2 id="informacionTitulo">Información escolar</h2>
+        <div class="navegacion-informacion">
+          <button type="button" id="seccionAnterior">Anterior</button>
+          <button type="button" id="seccionSiguiente">Siguiente</button>
+        </div>
+        <div aria-live="polite">
+          <h3 id="tituloSeccion"></h3>
+          <p id="contenidoSeccion"></p>
+        </div>
       </section>
     </main>
+
+    <script>
+      const secciones = [
+        { titulo: "Noticias", contenido: "Acá aparecerán las noticias importantes." },
+        { titulo: "Eventos", contenido: "Acá podrás consultar los próximos eventos." },
+        { titulo: "Historia", contenido: "Acá se mostrará la historia y los acontecimientos importantes." },
+      ];
+      let seccionActual = 0;
+
+      function mostrarSeccion(direccion) {
+        seccionActual = (seccionActual + direccion + secciones.length) % secciones.length;
+        const seccion = secciones[seccionActual];
+        document.getElementById("tituloSeccion").textContent = seccion.titulo;
+        document.getElementById("contenidoSeccion").textContent = seccion.contenido;
+      }
+
+      document.getElementById("seccionAnterior").addEventListener("click", () => mostrarSeccion(-1));
+      document.getElementById("seccionSiguiente").addEventListener("click", () => mostrarSeccion(1));
+      mostrarSeccion(0);
+
+      const sesion = proteger(); // cualquier usuario con sesión puede ver el inicio
+
+      if (sesion !== null) {
+        document.getElementById("bienvenida").textContent =
+          "Hola, " + sesion.nombre + " (" + ROLES[sesion.rol] + ")";
+
+        if (location.search.includes("sinPermiso")) {
+          document.getElementById("avisoPermiso").hidden = false;
+        }
+
+        // Crea un botón por cada módulo que el rol puede usar
+        const menu = document.getElementById("menu");
+        for (const modulo of modulosPermitidos()) {
+          const enlace = document.createElement("a");
+          enlace.href = urlModulo(modulo);
+          enlace.textContent = modulo.nombre;
+          menu.appendChild(enlace);
+        }
+      }
+    </script>
   </body>
 </html>
